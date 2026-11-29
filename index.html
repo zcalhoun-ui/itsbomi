@@ -86,6 +86,88 @@
       box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 0 4px rgba(255, 255, 255, 0.08);
       font-family: 'Lora', Georgia, serif;
     }
+
+    /* Top-Right Info Module */
+    #info-wrapper {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    #infoBtn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(24, 27, 34, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    #infoBtn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #infoBtn:hover {
+      background: rgba(36, 40, 50, 0.85);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: scale(1.05);
+    }
+
+    #infoCard {
+      width: 300px;
+      max-width: calc(100vw - 48px);
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(20, 22, 28, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #e4e7f0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #infoCard.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+    }
+
+    #infoCard h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    #infoCard p {
+      margin-bottom: 8px;
+    }
+
+    #infoCard p:last-child {
+      margin-bottom: 0;
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
   </style>
 </head>
 <body>
@@ -102,6 +184,18 @@
       autofocus
     />
   </form>
+
+  <!-- Explanation Module -->
+  <div id="info-wrapper">
+    <button type="button" id="infoBtn" aria-label="About this site" aria-expanded="false">
+      <img src="about.png" alt="About" />
+    </button>
+    <div id="infoCard" class="hidden" role="region" aria-label="Site explanation">
+      <h2>Fleeting Thoughts</h2>
+      <p>Type whatever is on your mind and press Enter. Your thought will drift across the screen and gently fade away.</p>
+      <p>Nothing you write is saved or stored anywhere.</p>
+    </div>
+  </div>
 
   <script>
     // ==========================================
@@ -125,8 +219,25 @@
     const stage = document.getElementById('stage');
     const form = document.getElementById('center-box');
     const input = document.getElementById('thoughtInput');
+    const infoBtn = document.getElementById('infoBtn');
+    const infoCard = document.getElementById('infoCard');
     const items = [];
     let spawnCount = 0;
+
+    // Toggle explanation card
+    infoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = infoCard.classList.toggle('hidden');
+      infoBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Close explanation card if user clicks outside of it
+    document.addEventListener('click', (e) => {
+      if (!infoCard.classList.contains('hidden') && !infoCard.contains(e.target)) {
+        infoCard.classList.add('hidden');
+        infoBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     function spawnThought(text) {
       const el = document.createElement('div');
