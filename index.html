@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+  @font-face {
+  font-family: 'Lora';
+  src: local('Lora Italic'), url('Lora-Italic.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
       * {
         box-sizing: border-box;
         margin: 0;
@@ -88,18 +96,7 @@
       font-family: 'Lora', Georgia, serif;
     }
 
-    /* Top-Right Info Module */
-    #info-wrapper {
-      position: fixed;
-      top: 24px;
-      right: 24px;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
-    }
-
+    /* Top-Right Square Button */
     #infoBtn {
       position: fixed;
       top: 24px;
@@ -122,7 +119,7 @@
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
-  #infoBtn img {
+    #infoBtn img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -207,6 +204,13 @@
       color: #9ca3af;
       font-size: 0.95rem;
     }
+
+    @media (max-width: 600px) {
+      #infoContent {
+        padding: 32px 24px;
+        font-size: 0.98rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -224,21 +228,20 @@
     />
   </form>
 
-  <!-- Explanation Module -->
-  <div id="info-wrapper">
-    <button type="button" id="infoBtn" aria-label="About this site" aria-expanded="false">
-      <img src="about.png" alt="About" />
-    </button>
-    <div id="infoCard" class="hidden" role="region" aria-label="Site explanation">
-      <h2>The thoughts behind Bomi</h2>
-      <p>Type whatever is on your mind and press Enter. Your thought will drift across the screen and gently fade away. 
-         Not every thought we have is true. It may seem obvious, but it can be hard to identify at crucial moments. Under the Acceptance and Commitment Therapy (ACT) model, the tendency to fuse thoughts with actions and reality is called cognitive fusion. To treat it, ACT therapists help patients practice cognitive defusion, where you learn to see thoughts as temporary things which don’t need to be taken seriously. Some traditional cognitive defusion exercises include consciously adding “I am having the thought that” in front of your thoughts, such as “I am having the thought that I will fail this test,” instead of just “I will fail this test,” or singing your thoughts to a tune like happy birthday. The purpose of these exercises is to see your thoughts as simply words, rather than an undoubtable truth. This can help you focus on reality and free up time for working towards other things. 
-         <p>The purpose of this website is another strategy for visualizing thoughts. Type all of your thoughts exactly as they are, and watch them move around and disappear. Whatever you have thought is just a collection of words. It is not good or bad or true or false. You don’t have to know. It’s just a thought. 
-</p>
-<p> This website is an illustration of an ACT process, not a clinical tool. It has not been tested for efficacy. It is not an emergency tool. If you would like to learn more about ACT therapy, you can find more resources on the ACBS website. 
-      </p>
-</p>
-      <p>This is a dumb website, by design— nothing you write is saved or stored anywhere. Refresh to erase everything immediately. </p>
+  <!-- Square About Button -->
+  <button type="button" id="infoBtn" aria-label="About this site" aria-expanded="false">
+    <img src="about.png" alt="About" />
+  </button>
+
+  <!-- Full-Page Explanation Modal -->
+  <div id="infoModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="infoContent">
+      <button type="button" id="closeModalBtn" aria-label="Close explanation">&times;</button>
+      <h2 id="modalTitle">The thoughts behind Bomi</h2>
+      <p>Type whatever is on your mind and press Enter. Your thought will drift across the screen and gently fade away. Not every thought we have is true. It may seem obvious, but it can be hard to identify at crucial moments. Under the Acceptance and Commitment Therapy (ACT) model, the tendency to fuse thoughts with actions and reality is called cognitive fusion. To treat it, ACT therapists help patients practice cognitive defusion, where you learn to see thoughts as temporary things which don’t need to be taken seriously. Some traditional cognitive defusion exercises include consciously adding “I am having the thought that” in front of your thoughts, such as “I am having the thought that I will fail this test,” instead of just “I will fail this test,” or singing your thoughts to a tune like happy birthday. The purpose of these exercises is to see your thoughts as simply words, rather than an undoubtable truth. This can help you focus on reality and free up time for working towards other things.</p>
+      <p>The purpose of this website is another strategy for visualizing thoughts. Type all of your thoughts exactly as they are, and watch them move around and disappear. Whatever you have thought is just a collection of words. It is not good or bad or true or false. You don’t have to know. It’s just a thought.</p>
+      <p><em>This website is an illustration of an ACT process, not a clinical tool. It has not been tested for efficacy. It is not an emergency tool. If you would like to learn more about ACT therapy, you can find more resources on the ACBS website.</em></p>
+      <p>This is a dumb website, by design— nothing you write is saved or stored anywhere. Refresh to erase everything immediately.</p>
     </div>
   </div>
 
@@ -265,22 +268,36 @@
     const form = document.getElementById('center-box');
     const input = document.getElementById('thoughtInput');
     const infoBtn = document.getElementById('infoBtn');
-    const infoCard = document.getElementById('infoCard');
+    const infoModal = document.getElementById('infoModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
     const items = [];
     let spawnCount = 0;
 
-    // Toggle explanation card
-    infoBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isHidden = infoCard.classList.toggle('hidden');
-      infoBtn.setAttribute('aria-expanded', String(!isHidden));
+    function openModal() {
+      infoModal.classList.remove('hidden');
+      infoBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeModal() {
+      infoModal.classList.add('hidden');
+      infoBtn.setAttribute('aria-expanded', 'false');
+      input.focus();
+    }
+
+    infoBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+
+    // Close when clicking the dark backdrop outside #infoContent
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) {
+        closeModal();
+      }
     });
 
-    // Close explanation card if user clicks outside of it
-    document.addEventListener('click', (e) => {
-      if (!infoCard.classList.contains('hidden') && !infoCard.contains(e.target)) {
-        infoCard.classList.add('hidden');
-        infoBtn.setAttribute('aria-expanded', 'false');
+    // Close with the Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !infoModal.classList.contains('hidden')) {
+        closeModal();
       }
     });
 
