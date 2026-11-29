@@ -99,13 +99,13 @@
     /* Top-Right Square Button */
     #infoBtn {
       position: fixed;
-      top: 28px;
-      right: 28px;
+      top: 20px;
+      right: 20px;
       z-index: 100;
-      width: 50px;
-      height: 50px;
+      width: 70px;
+      height: 70px;
       padding: 0;
-      border-radius: 0;
+      border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(24, 27, 34, 0.65);
       backdrop-filter: blur(12px);
@@ -204,6 +204,19 @@
       font-size: 0.95rem;
     }
 
+    #infoContent a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255, 255, 255, 0.45);
+      transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    #infoContent a:hover {
+      text-decoration-color: #ffffff;
+      opacity: 0.85;
+    }
+
     @media (max-width: 600px) {
       #infoContent {
         padding: 32px 24px;
@@ -236,12 +249,13 @@
   <div id="infoModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div id="infoContent">
       <button type="button" id="closeModalBtn" aria-label="Close explanation">&times;</button>
+      <h2 id="modalTitle">How to Use This Site</h2>
+      <p>Type whatever is on your mind and press the enter key. Your thought will bounce around the screen and then gently fade away. You can type as many thoughts as you like. </p>
+      <p>This is a dumb website, by design— nothing you write is saved or stored anywhere. Refresh to erase everything immediately.</p>
       <h2 id="modalTitle">The Thoughts Behind Bomi</h2>
-      <p>Type whatever is on your mind and press Enter. Your thought will drift across the screen and gently fade away.
-      <p> Not every thought we have is true. It may seem obvious, but it can be hard to identify at crucial moments. Under the Acceptance and Commitment Therapy (ACT) model, the tendency to fuse thoughts with actions and reality is called cognitive fusion. To treat it, ACT therapists help patients practice cognitive defusion, where you learn to see thoughts as temporary things which don’t need to be taken seriously. Some traditional cognitive defusion exercises include consciously adding “I am having the thought that” in front of your thoughts, such as “I am having the thought that I will fail this test,” instead of just “I will fail this test,” or singing your thoughts to a tune like happy birthday. The purpose of these exercises is to see your thoughts as simply words, rather than an undoubtable truth. This can help you focus on reality and free up time for working towards other things.</p>
+        <p> Not every thought we have is true. It may seem obvious, but it can be hard to identify at crucial moments. Under the Acceptance and Commitment Therapy (ACT) model, the tendency to believe that your thoughts are your reality is called cognitive fusion. To treat it, ACT therapists help patients practice cognitive defusion, where you learn to see thoughts as temporary things which don’t need to be taken seriously. Some traditional cognitive defusion exercises include consciously adding “I am having the thought that” in front of your thoughts, such as “I am having the thought that I will fail this test,” instead of just “I will fail this test,” or singing your thoughts to a tune like happy birthday. The purpose of these exercises is to see your thoughts as simply words, rather than an undoubtable truth. This can help you focus on reality and free up time for working towards other things.</p>
       <p>The purpose of this website is another strategy for visualizing thoughts. Type all of your thoughts exactly as they are, and watch them move around and disappear. Whatever you have thought is just a collection of words. It is not good or bad or true or false. You don’t have to know. It’s just a thought.</p>
       <p><em>This website is an illustration of an ACT process, not a clinical tool. It has not been tested for efficacy. It is not an emergency tool. If you would like to learn more about ACT therapy, you can find more resources on the <a href="https://contextualscience.org" target="_blank" rel="noopener noreferrer">ACBS website</a>.</em></p>
-      <p>This is a dumb website, by design— nothing you write is saved or stored anywhere. Refresh to erase everything immediately.</p>
       <p>References: Bonfil, A. (2023, December 17). Cognitive defusion techniques and exercises. Cognitive Behavioral Therapy Los Angeles. <a href="https://cogbtherapy.com/cbt-blog/cognitive-defusion-techniques-and-exercises" target="_blank" rel="noopener noreferrer">https://cogbtherapy.com/cbt-blog/cognitive-defusion-techniques-and-exercises</a></p>
     </div>
   </div>
